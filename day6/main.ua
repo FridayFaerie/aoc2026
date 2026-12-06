@@ -78,4 +78,23 @@ P₁ ← (
   FindCenter
 )
 
-P₁ Input
+Pos₁ ← 47_30
+Pos₂ ← 29_59
+
+P₂ ← (
+  Prep Input
+  FindCorner
+  FindRow
+  FindNextRows
+  ⊃(♭⊚=₁
+  | ♭⊚=₂
+  | -⊃(♭⊚=₁|♭⊚=₂₀₂₆)
+  )
+  -           # Find my vector 1->2
+  - Pos₁ Pos₂ # Find real vector 1->2
+  ÷           # Find any scaling and flipping (this only works for no-rotations)
+  ×           # Convert my vector 1->2026 to real 1->2026
+  +Pos₁       # Find real O->2026
+)
+
+⊃P₁P₂ Input
