@@ -68,7 +68,7 @@ FindNextRows ← |2 (
   ⊙◌
 )
 
-FindCenter ← ⍢(↘₁ ↘₋₁|>₁⧻)♭
+FindCenter ← °□₁⍢(↘₁ ↘₋₁|>₁⧻)♭
 
 P₁ ← (
   Prep Input
@@ -80,21 +80,25 @@ P₁ ← (
 
 Pos₁ ← 47_30
 Pos₂ ← 29_59
+Pos₃ ← 56_35
 
 P₂ ← (
   Prep Input
   FindCorner
   FindRow
   FindNextRows
-  ⊃(♭⊚=₁
-  | ♭⊚=₂
-  | -⊃(♭⊚=₁|♭⊚=₂₀₂₆)
+
+  ⊃(-⊃(♭⊚=₁|♭⊚=₂₀₂₆)
+  | ⍉⊟⊃(-⊃(♭⊚=₁|♭⊚=₂)|-⊃(♭⊚=₁|♭⊚=₃)) # create 2-1;3-1 matrix
+    ˜⌝(⊞(/+×)⊙⍉) ˙⊞=⇡2               # matrix inverse
+  | ⍉[-Pos₁Pos₂ -Pos₁Pos₃]
   )
-  -           # Find my vector 1->2
-  - Pos₁ Pos₂ # Find real vector 1->2
-  ÷           # Find any scaling and flipping (this only works for no-rotations)
-  ×           # Convert my vector 1->2026 to real 1->2026
-  +Pos₁       # Find real O->2026
+
+  /+×⊙⍉
+  /+×⊙⍉
+  ⁅
+  +Pos₁
+  $"_,_"⊃⊢⊣
 )
 
 ⊃P₁P₂
