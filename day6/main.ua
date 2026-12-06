@@ -68,7 +68,7 @@ FindNextRows ← |2 (
   ⊙◌
 )
 
-FindCenter ← ⊙◌⍢(↘₁ ↘₋₁|>₁⧻)♭
+FindCenter ← ⍢(↘₁ ↘₋₁|>₁⧻)♭
 
 P₁ ← (
   Prep Input
@@ -97,4 +97,4 @@ P₂ ← (
   +Pos₁       # Find real O->2026
 )
 
-⊃P₁P₂ Input
+⊃P₁P₂
