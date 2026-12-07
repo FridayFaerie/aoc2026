@@ -36,7 +36,7 @@ Prep ← ⊜(
     □₄ 0 0 ⍩°$"at _,_"
   | □₄ 1 ⍩°$"_,_ from _"
   | □₄ 2 0 ⍩°$"between _ and _"
-  | □₄ 3 0 ⍩°$"_+2_"
+    # | □₄ 3 0 ⍩°$"_+2_"
   )
   □
 )⊸≠@\n
@@ -52,7 +52,7 @@ FindLocation ← |3.3 (
         ⨬(⊂∩⋕◌
         | +⊙FindLocation⊂∩⋕
         | ÷₂+⍜⊙◌(FindLocation)⊙FindLocation◌
-        | +⊙×₂⍜⊙◌(FindLocation)⊙FindLocation◌
+          # | +⊙×₂⍜⊙◌(FindLocation)⊙FindLocation◌
         ) °□₄
       )([]◌)
     )
@@ -60,7 +60,10 @@ FindLocation ← |3.3 (
   )
 )
 
-Preprep
 Prep
-FindLocation"X"
-# FindLocation"SHOVEL"
+# FindLocation"X"
+# ⊙(◌◌) FindLocation"SHOVEL"
+⟜∘
+≡⌟₂(⍣(□FindLocation?°□)(□[]))
+◴
+⧻
