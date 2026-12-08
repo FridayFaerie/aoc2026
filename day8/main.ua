@@ -1,20 +1,21 @@
 # Experimental!
-+ $StartPos100000000001383 ⇡$Length16
--9
+
+&fras "input"
+°$"Seed: _\nPassword start: _\nPassword length: _\n"
+°□₃⇌□₃
+∩⋕ ⊓($Length|$StartPos|$Seed)
+⊙(+100000000000000)
+
+⊙⊸⧻+⇡
+⊸˜(∘-+₁)
+
 Process ← (
   $Pos
-  ⊸($Level⌈÷₂-₃√+₉×₈)
-  ◡($Index-÷₂×⊸+₁)
-)
-FindPrev ← (
-  ⨬(-₂-◌|-8-⊙×₂) ⊸<₂
+  ⊸($Level-₁⌈÷₂-₁√+₁×₈+₁)
+  ($Index˜-⊙(-÷₂×)⊸⊃×₂+₁)
+  ⊸˜-
 )
 
-≡(
-  ⊸&p
-  ⍢(Process
-    FindPrev
-  | ≥0)
-)
-
-≡(˜⊡"ntrhmspb")
+≡⌟(⍢Process≥₀)
+≡⌟(⊡)⊙◌
+&p
