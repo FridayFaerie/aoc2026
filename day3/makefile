@@ -1,2 +1,0 @@
-nvim:
-	uiua main.ua
