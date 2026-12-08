@@ -5,10 +5,11 @@
 # &fras"input"
 
 ┌─╴Statement
-  ~ {Id Data}
-  # A: X (identity)
-  # A B: X (B = A + X)
-  # A B C: [0 0] (2A = B + C)
+  ~ {Type Names Data}
+  # 0 : A     : X (identity)
+  # 1 : A B   : X (B = A + X)
+  # 2 : A B C : X (2A = B + C)
+  # 3 : A B   : X (2A = B)
 └─╴
 
 Prep ← (
@@ -16,27 +17,35 @@ Prep ← (
   ↘₋₁
 
   ≡◇⍡(
-    Statement□⊙(⊂∩⋕)⍩°$"_ is at _,_"
-  | ˜Statement ⍜∪∘(⊂∩□) ⊙(⊂∩⋕)⍩°$"_ is _,_ from _"
-  | Statement⊙0_0□₃ ⍩°$"_ is between _ and _"
-  | Statement⊙0_0
+    Statement0□⊙(⊂∩⋕)⍩°$"_ is at _,_"
+  | Statement1 ˜⊙∘ ⍜∪∘(⊂∩□) ⊙(⊂∩⋕)⍩°$"_ is _,_ from _"
+  | Statement2⊙0_0□₃ ⍩°$"_ is between _ and _"
+  | Statement¯1⊙0_0 ⍤1 0
   )
 )
 
-Reduce ← (
-  # |3.2
+ReduceStatement ← (|4.3 1 1 1 ◌◌◌◌)
+
+Reduce ← (|3.2
   # Reduce(statements,new_knowns,all_knowns)
   # -> statements',all_knowns'
+
+  ◡≡⌟(=₁/+¬has Statement.Names) # find statements with 1 unknown
+  ⊃(▽¬|▽)
+  ⊙⊸≡⌟(
+    ⍜°Statement(ReduceStatement)
+  )
 )
 
 FindKnowns ← (|1.2
   # FindKnowns(statements)
   # -> statements', new_knowns
-  =₁≡◇⧻⊢⊸⍉
+  ≡(◇=₀)⊢⊸⍉
   ⊃(▽¬|▽)
-  ⊙(?map≡°Statement)
+  ⊙(map◌≡°Statement)
 )
 
+⊙[]
 Prep
 FindKnowns
 Reduce
