@@ -1,8 +1,12 @@
 # Experimental!
 
 # "A is at 10606,13707\nE is at 10379,13888\nB is +17,-161 from A\nC is -91,+60 from D\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B\n"
-"A is at 10606,13707\nE is at 10379,13888\nB is +17,-161 from A\nC is -91,+60 from D\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B\n"
-# "A is at 10606,13707\nE is at 10379,13888\n"
+# "A is at 10606,13707\nE is at 10379,13888\nB is +17,-161 from A\nC is -91,+60 from D\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B\n"
+$ A is at 1,1
+$ B is +1,+1 from A
+$ C is +3,+3 from A
+$ B is between D and C 
+$ 
 # &fras"input"
 
 ┌─╴Statement
@@ -25,41 +29,70 @@ Prep ← (
   )
 )
 
-ReduceStatement ← (|4.3
-  ⨬(⍤ 0 1
-  | # B = A + X
-    ⍣(0 ⊙+⍜(⊙◌◌)(get)
-    | 0 ⊙+⍜⊙(◌◌)(get)
+SolveValues ← (|4
+  ⨬(|3 insert
+  | |3 # B = A + X
+    ⍣(insert ⊙+⍜(⊙◌◌)(⊸get)
+    | insert ⍜⊙◌(˜-)⍜⊙(◌◌)(⊸get)
     )°□₂
-  | # 2A = B + C
-    ⍤ 999 0
-  | # 2A = B
-    ⍤ 999 0
+  | |3 # 2A = B + C
+    ⍣(|4 ⍜⊙(◌◌)(⊸get)
+      ⍣(⍜(◌◌)⊸get|⊙˜∘⍜(⊙◌◌)(⊸get))
+      ⍜⊙◌+×₂
+      insert
+    | |4 ⊙⊙(⊸get)
+      ⍜(⊙◌◌)⊸get
+      ⊙(÷₂+)
+      insert
+    )°□₃⊙◌
+  | |3 # 2A = B
+    ⍣(insert⊙(×₂⊸get)
+    | ˜insert⍜⊙◌(÷₂⊸get)
+    )°□₂⊙◌
   )
 )
 
-Reduce ← (|3.2
-  # Reduce(statements,new_knowns,all_knowns)
+Reduce ← (|2.2
+  # Reduce(statements,all_knowns)
   # -> statements',all_knowns'
 
-  ◡≡⌟(=₁/+¬has Statement.Names) # find statements with 1 unknown
-  ⊃(▽¬|▽)
-  ⊙⊙⊙[]
+  # find statements with <2 unknown
+  ◡≡⌟(<₂/+¬≡⌟has Statement.Names)
+  ⊙∧(|2
+    °Statement
+    SolveValues
+  ) ⊃(▽¬|▽)
+
   ?
-  # ⊙∧(
-  #  ReduceStatement°Statement
-  # )
+  # find statements with 2 unknowns
+  ◡≡⌟(=₂/+¬≡⌟has Statement.Names)
+  ×⊙⊸≡(=₂ Statement.Type)
+  ?
+  ⊙⊙⊙[]
+  ⊙∧(|3.2
+    °□₃ ⊙◌◌°Statement
+
+    ⍣(|5.2 ⍜⊙(◌◌)⊸get ⊙⊙⊙⊙∘
+      ⍩(⍤ 0 1) ◌◌◌
+    | |5.2 ⊙⍣(⊙⊸get|˜⊙⊸get)
+      ⊸(Statement 3 ⊙0_0□₂⊸⊂@2)
+      ⊙(⍜⊙◌⊂¤Statement 1□₂⊂@2)
+      ⍜⊙◌⊂¤
+    )
+  ) ⊃(▽¬|▽)
+  ⊂⊙˜∘
 )
 
-FindKnowns ← (|1.2
-  # FindKnowns(statements)
-  # -> statements', new_knowns
+FindKnowns ← (|2.2
+  # FindKnowns(statements, knowns)
+  # -> statements', knowns'
+
   ≡(◇=₀)⊢⊸⍉
   ⊃(▽¬|▽)
   ⊙(map◌≡°Statement)
+  ⊙⊂
 )
 
 ⊙[]
 Prep
-FindKnowns
-Reduce
+⍥(Reduce)3
