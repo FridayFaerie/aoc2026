@@ -1,17 +1,17 @@
 # Experimental!
 
-$ ..........
-$ .|.F..|...
-$ ..|....-..
-$ ...L.F-..J
-$ L...#...-.
-$ .....-...|
-$ ..7#L..|..
-$ |.........
-$ ..||..-.-.
-$ ..........
+# $ ..........
+# $ .|.F..|...
+# $ ..|....-..
+# $ ...L.F-..J
+# $ L...#...-.
+# $ .....-...|
+# $ ..7#L..|..
+# $ |.........
+# $ ..||..-.-.
+# $ ..........
 
-# &fras "input"
+&fras "input"
 
 Parse ← (
   ⊜(⋉"#.|-LFJ7"°□)⊸≠@\n
@@ -27,42 +27,6 @@ Parse ← (
   ˜⊏
 )
 
-SolveConstraints ← ++++ ⊸⊃(
-  # right is connected
-  ⊏3 °⍉
-  °⍉ ⊂¯1↘₋₁ ⍉
-  ×¤¤[0 0 1 0]
-| # left is connected
-  ⊏2 °⍉
-  °⍉ ˜⊂¯1↘₁ ⍉
-  ×¤¤[0 0 0 1]
-| # bottom is connected
-  ⊏1 °⍉
-  ⊂¯1 ↘₋₁
-  ×¤¤[1 0 0 0]
-| # top is connected
-  ⊏0 °⍉
-  ˜⊂¯1↘₁
-  ×¤¤[0 1 0 0]
-)
-
-CalculateTime ← (
-  ⊞+ +₁ ⊙(×₁₀₀₀⇡) ⇡ °⊟₂ ⊸△
-  /+♭ ×
-)
-
-SolveAllConstraints ← (
-  ¯1 0
-  ◌◌ ⍢(
-    ◌
-    ⊙(
-      ↧₁↥₋₁ SolveConstraints
-      ↧₁↥₋₁ ≡₁(⨬(∘|+⊙×₈¯⊸/+)<₃/+⊸=₀)
-      /+♭⊸=₀
-    )
-  | ≠)
-)
-
 ConvertToCool ← ≡₁(
   /+×˜ⁿ3⇡4
   ⍡( # convert to cool
@@ -72,8 +36,8 @@ ConvertToCool ← ≡₁(
   | @╗⍩°¯16
   | @╚⍩°16
   | @╝⍩°¯20
-  | @#⍩°¯40
-  | @.
+  | @•⍩°¯40
+  | @ 
   )
 )
 ConvertToTime ← ≡₁(
@@ -100,6 +64,30 @@ ConvertToGrid ← ≡₁(
   | @#⍩°¯40
   | @.
   )
+)
+
+SolveConstraints ← ++++ ⊸⊃(
+  # right is connected
+  ⊏3 °⍉
+  °⍉ ⊂¯1↘₋₁ ⍉
+  ×¤¤[0 0 1 0]
+| # left is connected
+  ⊏2 °⍉
+  °⍉ ˜⊂¯1↘₁ ⍉
+  ×¤¤[0 0 0 1]
+| # bottom is connected
+  ⊏1 °⍉
+  ⊂¯1 ↘₋₁
+  ×¤¤[1 0 0 0]
+| # top is connected
+  ⊏0 °⍉
+  ˜⊂¯1↘₁
+  ×¤¤[0 1 0 0]
+)
+
+CalculateTime ← (
+  ⊞+ +₁ ⊙(×₁₀₀₀⇡) ⇡ °⊟₂ ⊸△
+  /+♭ ×
 )
 
 FindNext ← (
@@ -133,13 +121,26 @@ SolveNearbyConstraint ← (
   ∧(ForbidNearby)
 )
 
+SolveAllConstraints ← (
+  ¯1 ¯2
+  ◌◌ ⍢(
+    ◌
+    &p◡((⊂"\x1b[2J\x1b[H")/$"_\n_"ConvertToCool◌)
+    ⊙(
+      ↧₁↥₋₁ SolveConstraints
+      ↧₁↥₋₁ ≡₁(⨬(∘|+⊙×₈¯⊸/+)<₃/+⊸=₀)
+      /+♭⊸=₀
+    )
+  | ≠)
+)
+
 P₂ ← (
   ⊙0
   ⊸(/+=₀♭)
   ⍢(⊙⊙◌
     ˜∘
-    SolveAllConstraints
     SolveNearbyConstraint
+    SolveAllConstraints
     ⊸(/+=₀♭)
   | ∪(≠₀-)
   )
@@ -150,6 +151,6 @@ P₁ ← (SolveAllConstraints)
 Parse
 2
 ⨬(P₁|P₂)-₁
-⊸(&p/$"_\n_"ConvertToCool)
+# ⊸(&p/$"_\n_"ConvertToCool)
 ConvertToTime
 CalculateTime
