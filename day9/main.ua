@@ -13,17 +13,19 @@ $ ..........
 
 # &fras "input"
 
-⊜(⋉"#.|-LFJ7"°□)⊸≠@\n
-[ ¯1_¯1_¯1_¯1 # obs
-  0_0_0_0     # unknown
-  1_1_¯1_¯1   # vert
-  ¯1_¯1_1_1   # horiz
-  1_¯1_¯1_1   # topright
-  ¯1_1_¯1_1   # bottomright
-  1_¯1_1_¯1   # topleft
-  ¯1_1_1_¯1   # bottomleft
-]
-˜⊏
+Parse ← (
+  ⊜(⋉"#.|-LFJ7"°□)⊸≠@\n
+  [ ¯1_¯1_¯1_¯1 # obs
+    0_0_0_0     # unknown
+    1_1_¯1_¯1   # vert
+    ¯1_¯1_1_1   # horiz
+    1_¯1_¯1_1   # topright
+    ¯1_1_¯1_1   # bottomright
+    1_¯1_1_¯1   # topleft
+    ¯1_1_1_¯1   # bottomleft
+  ]
+  ˜⊏
+)
 
 SolveConstraints ← ++++ ⊸⊃(
   # right is connected
@@ -44,49 +46,67 @@ SolveConstraints ← ++++ ⊸⊃(
   ×¤¤[0 1 0 0]
 )
 
-¯1 0
-◌◌ ⍢(
-  ◌
-  ⊙(
-    ↧₁↥₋₁ SolveConstraints
-    ↧₁↥₋₁ ≡₁(⨬(∘|+⊙×₈¯⊸/+)<₃/+⊸=₀)
-    /+♭⊸=₀
-  )
-| ≠)
-
-≡₁(
-  /+×˜ⁿ3⇡4
-  # ⍡( # convert back to readable
-  #  2⍩°¯32
-  # | 3⍩°32
-  # | 5⍩°20
-  # | 7⍩°¯16
-  # | 11⍩°16
-  # | 13⍩°¯20
-  # | 0
-  # )
-  # ⍡( # convert back to readable
-  #   @|⍩°¯32
-  # | @-⍩°32
-  # | @F⍩°20
-  # | @7⍩°¯16
-  # | @L⍩°16
-  # | @J⍩°¯20
-  # | @#⍩°¯40
-  # | @.
-  # )
-  # ⍡( # convert to cool
-  #  @║⍩°¯32
-  # | @═⍩°32
-  # | @╔⍩°20
-  # | @╗⍩°¯16
-  # | @╚⍩°16
-  # | @╝⍩°¯20
-  # | @#⍩°¯40
-  # | @.
-  # )
+CalculateTime ← (
+  ⊞+ +₁ ⊙(×₁₀₀₀⇡) ⇡ °⊟₂ ⊸△
+  /+♭ ×
 )
-# ⊞+ +₁ ⊙(×₁₀₀₀⇡) ⇡ °⊟₂ ⊸△
-# /+♭ ×
-/$"_\n_"
-&p
+
+SolveAllConstraints ← (
+  ¯1 0
+  ◌◌ ⍢(
+    ◌
+    ⊙(
+      ↧₁↥₋₁ SolveConstraints
+      ↧₁↥₋₁ ≡₁(⨬(∘|+⊙×₈¯⊸/+)<₃/+⊸=₀)
+      /+♭⊸=₀
+    )
+  | ≠)
+)
+
+ConvertToCool ← ≡₁(
+  /+×˜ⁿ3⇡4
+  ⍡( # convert to cool
+    @║⍩°¯32
+  | @═⍩°32
+  | @╔⍩°20
+  | @╗⍩°¯16
+  | @╚⍩°16
+  | @╝⍩°¯20
+  | @#⍩°¯40
+  | @.
+  )
+)
+ConvertToTime ← ≡₁(
+  /+×˜ⁿ3⇡4
+  ⍡( # convert to time
+    2⍩°¯32
+  | 3⍩°32
+  | 5⍩°20
+  | 7⍩°¯16
+  | 11⍩°16
+  | 13⍩°¯20
+  | 0
+  )
+)
+ConvertToGrid ← ≡₁(
+  /+×˜ⁿ3⇡4
+  ⍡( # convert back to readable
+    @|⍩°¯32
+  | @-⍩°32
+  | @F⍩°20
+  | @7⍩°¯16
+  | @L⍩°16
+  | @J⍩°¯20
+  | @#⍩°¯40
+  | @.
+  )
+)
+
+Parse
+SolveAllConstraints
+# ConvertToCool
+# /$"_\n_"
+# &p
+
+⊸(⊚≡₁(=₁/+=₁))
+⊙ConvertToCool
