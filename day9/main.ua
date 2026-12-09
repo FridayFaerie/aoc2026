@@ -102,11 +102,54 @@ ConvertToGrid ← ≡₁(
   )
 )
 
-Parse
-SolveAllConstraints
-# ConvertToCool
-# /$"_\n_"
-# &p
+FindNext ← (
+  ◡⊡
+  ˜⊏[¯1_0 1_0 0_¯1 0_1]⊚↥₀
+  ⊸+⊙¤
+  ⍜(⋅⊙⋅∘)(˜∘)
+  ♭ ▽⤚(¬≡≍)
+)
 
-⊸(⊚≡₁(=₁/+=₁))
-⊙ConvertToCool
+ForbidNearby ← (
+  ⟜˜∘
+  ⊙⊙(¤[¯1 ¯1])
+  ⍢(FindNext|≠₀⧻)
+  ˜♭◌
+  ⍜⊙◌(
+    ⊸˜-
+    ⍡( # convert to forbidding
+      [¯1 0 0 0]⍩°[¯1 0]
+    | [0 ¯1 0 0]⍩°[1 0]
+    | [0 0 ¯1 0]⍩°[0 ¯1]
+    | [0 0 0 ¯1]⍩°[0 1]
+    | [0 0 0 0]
+    )
+  )
+  ⍜(⊙˜⊡)(+)
+)
+
+SolveNearbyConstraint ← (
+  ⊸(⊚≡₁(=₁/+=₁))
+  ∧(ForbidNearby)
+)
+
+P₂ ← (
+  ⊙0
+  ⊸(/+=₀♭)
+  ⍢(⊙⊙◌
+    ˜∘
+    SolveAllConstraints
+    SolveNearbyConstraint
+    ⊸(/+=₀♭)
+  | ∪(≠₀-)
+  )
+  ⊙◌◌
+)
+P₁ ← (SolveAllConstraints)
+
+Parse
+2
+⨬(P₁|P₂)-₁
+⊸(&p/$"_\n_"ConvertToCool)
+ConvertToTime
+CalculateTime
