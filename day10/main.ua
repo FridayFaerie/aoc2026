@@ -46,7 +46,7 @@ SolvePath₂ ← (
     +
     ⍉₂
   | /×=₃FindValue
-  | |2 /↥ /+⍉ - ⊙(¤↘₁△)
+  | |2 /↥ /+⍉ - ⊙(¤-₁↘₁△)
   )
   ⧻⊢
   -₁
@@ -54,7 +54,7 @@ SolvePath₂ ← (
 
 SolveRegion ← (
   ParseRegion
-  SolvePath₁
+  SolvePath₂
   /+
 )
 
