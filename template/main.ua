@@ -1,5 +1,5 @@
 &fras"input"
 
-Parse ← ⊜⋕⊸≠@\n
+Parse ← ⊜□⊸≠@\n
 
 Parse

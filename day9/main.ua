@@ -148,9 +148,12 @@ P₂ ← (
 )
 P₁ ← (SolveAllConstraints)
 
-Parse
-2
-⨬(P₁|P₂)-₁
-# ⊸(&p/$"_\n_"ConvertToCool)
-ConvertToTime
-CalculateTime
+Part! ← (
+  Parse
+  ^
+  ⨬(P₁|P₂)-₁
+  ConvertToTime
+  CalculateTime
+)
+
+Part!2
