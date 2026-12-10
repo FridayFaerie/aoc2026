@@ -16,7 +16,7 @@ $ D is between E and B
 Parse ← ⊜(
   ⍡(Statement□⊙([1]⊟∩⋕)⍩°$"_ is at _,_"
   | Statement˜⊙[1¯1]˜⊙(⊟∩□)⊙(⊟∩⋕)⍩°$"_ is _,_ from _"
-  | Statement⊙([¯1 1 1][0 0])□₃⍩°$"_ is between _ and _"
+  | Statement⊙([¯2 1 1][0 0])□₃⍩°$"_ is between _ and _"
   )
 )⊸≠@\n
 
@@ -24,17 +24,16 @@ ReduceStatement ← |3.2 (
   ◡(≡⌟has ⊙(◌◌◌))°□₃
 
   ⊸⧻
-  ⊸&p
   ≠₁
   ⨬( # 1-statement
-    ⍜⊙⊙◌insert⊙×◌
+    ⍜⊙⊙◌insert⊙÷◌
   | # 2/3 -statement
     ⊃(/+|/+¬|∘)
     +×₂ ∩(=₀)
 
     ⨬( # some known
       ⊃(∩⌞▽¬|∩⌞▽)
-      ⊙⊙(∧+¯×⍜⊙(◌◌◌)⊸get)
+      ⊙⊙(∧+¯˜×⍜⊙(◌◌◌)⊸get)
 
       # must I do this - can I convert all {"X"} to □X somehow
       =₁⊸⧻
@@ -52,10 +51,8 @@ ReduceStatement ← |3.2 (
 Parse
 ⊙(map{}[])
 ⍥(
-  &p"Reducing.."
   ⊙{}
   ∧(ReduceStatement)
-)25
-◌
-get"SHOVEL"
-# ◌◌
+)29
+# ◌
+# get"SHOVEL"
