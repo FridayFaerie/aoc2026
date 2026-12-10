@@ -1,5 +1,6 @@
 # Experimental!
 
+# "SHOVEL"
 # $ A is at 10606,13707
 # $ B is +17,-161 from A
 # $ C is -91,+60 from D
@@ -10,7 +11,22 @@
 # $ D is between E and B
 # $ 
 
+"X"
 &fras"input"
+
+Parse ← (
+  ↘₋₁ °/$"_\n_"
+  ◴ ⊸(
+    ⊙{}
+    ∧◇⍡(
+      ⊂□⊙◌⍩°$"_ is at _"
+    | ⊂⊙⊂∩□⊙◌⍩°$"_ is _ from _"
+    | ⊂⊟₃∩₃□⍩°$"_ is between _ and _"
+    )
+  )
+  ⊂ ⍚⊃(⊂@1|⊂@2)
+  °□₄ ⊏[3 2 1 0] □₄ [] °△ ⊟0⊸⧻
+)
 
 Equals ← (
   ⍜⊙◌(
@@ -43,17 +59,6 @@ Between ← (
 )
 
 Main ← (
-  ↘₋₁ °/$"_\n_"
-  ◴ ⊸(
-    ⊙{}
-    ∧◇⍡(
-      ⊂□⊙◌⍩°$"_ is at _"
-    | ⊂⊙⊂∩□⊙◌⍩°$"_ is _ from _"
-    | ⊂⊟₃∩₃□⍩°$"_ is between _ and _"
-    )
-  )
-  ⊂ ⍚⊃(⊂@1|⊂@2)
-  °□₄ ⊏[3 2 1 0] □₄ [] °△ ⊟0⊸⧻
   ∧(|4.3
     ◇⍡(
       Equals⊂@1⊙⊙(Equals⊂@2)⊃(⊙∘|⊙◌) ⍩°$"_ is at _,_"
@@ -73,8 +78,8 @@ FindPseudoinverse ← (
   ˜MatrixMultiply
 )
 
+Parse
 Main
-⊙(⁅ MatrixMultiply FindPseudoinverse)
-map
+map ⊙(⁅ MatrixMultiply FindPseudoinverse)
 
-∩⌟⊂ @1@2"X"
+&p $"_,_" ˜(∩⌟₂(get⊂) @1 @2)
