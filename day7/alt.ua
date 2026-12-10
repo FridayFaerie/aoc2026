@@ -1,101 +1,61 @@
 # Experimental!
 
-# "A is at 10606,13707\nE is at 10379,13888\nB is +17,-161 from A\nC is -91,+60 from D\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B\n"
-# "A is at 10606,13707\nE is at 10379,13888\nB is +17,-161 from A\nC is -91,+60 from D\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B\n"
-# $ A is at 1,1
-# $ B is +1,+1 from A
-# $ C is +3,+3 from A
-# $ B is between D and C
-# $ 
-&fras"input"
+$ A is at 10606,13707
+$ B is +17,-161 from A
+$ C is -91,+60 from D
+$ E is at 10379,13888
+$ G is +0,-0 from H
+$ SHOVEL is between F and C
+$ F is at 9960,13817
+$ D is between E and B
 
-┌─╴Statement
-  ~ {Type Names Data}
-  # 0 : A     : X (identity)
-  # 1 : A B   : X (B = A + X)
-  # 2 : A B C : X (2A = B + C)
-  # 3 : A B   : X (2A = B)
-└─╴
+# &fras"input"
 
-Prep ← (
-  °/$"_\n_"
-  ↘₋₁
+~Statement {Names Factor Value}
 
-  ≡◇⍡(
-    Statement0□⊙(⊂∩⋕)⍩°$"_ is at _,_"
-  | Statement1 ˜⊙∘ ⍜∪∘(⊂∩□) ⊙(⊂∩⋕)⍩°$"_ is _,_ from _"
-  | Statement2⊙0_0□₃ ⍩°$"_ is between _ and _"
-  | Statement¯1⊙0_0 ⍤1 0
+Parse ← ⊜(
+  ⍡(Statement□⊙([1]⊟∩⋕)⍩°$"_ is at _,_"
+  | Statement˜⊙[1¯1]˜⊙(⊟∩□)⊙(⊟∩⋕)⍩°$"_ is _,_ from _"
+  | Statement⊙([¯1 1 1][0 0])□₃⍩°$"_ is between _ and _"
   )
-)
+)⊸≠@\n
 
-SolveValues ← (|4
-  ⨬(|3 insert
-  | |3 # B = A + X
-    ⍣(insert ⊙+⍜(⊙◌◌)(⊸get)
-    | insert ⍜⊙◌(˜-)⍜⊙(◌◌)(⊸get)
-    )°□₂
-  | |3 # 2A = B + C
-    ⍣(|4 ⍜⊙(◌◌)(⊸get)
-      ⍣(⍜(◌◌)⊸get|⊙˜∘⍜(⊙◌◌)(⊸get))
-      ⍜⊙◌+×₂
-      insert
-    | |4 ⊙⊙(⊸get)
-      ⍜(⊙◌◌)⊸get
-      ⊙(÷₂+)
-      insert
-    )°□₃⊙◌
-  | |3 # 2A = B
-    ⍣(insert⊙(×₂⊸get)
-    | ˜insert⍜⊙◌(÷₂⊸get)
-    )°□₂⊙◌
-  )
-)
+ReduceStatement ← |3.2 (
+  ◡(≡⌟has ⊙(◌◌◌))°□₃
 
-Reduce ← (|2.2
-  # Reduce(statements,all_knowns)
-  # -> statements',all_knowns'
+  ⊸⧻
+  ⊸&p
+  ≠₁
+  ⨬( # 1-statement
+    ⍜⊙⊙◌insert⊙×◌
+  | # 2/3 -statement
+    ⊃(/+|/+¬|∘)
+    +×₂ ∩(=₀)
 
-  # find statements with <2 unknown
-  ◡≡⌟(<₂/+¬≡⌟has Statement.Names)
-  ⊙∧(|2
-    °Statement
-    SolveValues
-  ) ⊃(▽¬|▽)
+    ⨬( # some known
+      ⊃(∩⌞▽¬|∩⌞▽)
+      ⊙⊙(∧+¯×⍜⊙(◌◌◌)⊸get)
 
-  ?
-  # find statements with 2 unknowns
-  ◡≡⌟(=₂/+¬≡⌟has Statement.Names)
-  ×⊙⊸≡(=₂ Statement.Type)
-  ?
-  ⊙⊙⊙[]
-  ⊙∧(|3.2
-    °□₃ ⊙◌◌°Statement
+      # must I do this - can I convert all {"X"} to □X somehow
+      =₁⊸⧻
+      ⨬(∘|□°□₁)
 
-    ⍣(|5.2 ⍜⊙(◌◌)⊸get ⊙⊙⊙⊙∘
-      ⍩(⍤ 0 1) ◌◌◌
-    | |5.2 ⊙⍣(⊙⊸get|˜⊙⊸get)
-      ⊸(Statement 3 ⊙0_0□₂⊸⊂@2)
-      ⊙(⍜⊙◌⊂¤Statement 1□₂⊂@2)
-      ⍜⊙◌⊂¤
+      ⊂¤Statement
+    | # all known
+      ◌◌◌◌
+    | # all unknown
+      ⊂¤Statement◌
     )
-  ) ⊃(▽¬|▽)
-  ⊂⊙˜∘
+  )
 )
 
-FindKnowns ← (|2.2
-  # FindKnowns(statements, knowns)
-  # -> statements', knowns'
-
-  ≡(◇=₀)⊢⊸⍉
-  ⊃(▽¬|▽)
-  ⊙(map◌≡°Statement)
-  ⊙⊂
-)
-
-⊙[]
-Prep
-⍥(Reduce)29
+Parse
+⊙(map{}[])
+⍥(
+  &p"Reducing.."
+  ⊙{}
+  ∧(ReduceStatement)
+)25
 ◌
-°map
-∧(&p &p"DELETETHIS" &p)
+get"SHOVEL"
+# ◌◌
