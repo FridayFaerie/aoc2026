@@ -63,7 +63,7 @@ Main ← (
   )
 )
 
-MatrixMultiply ← ⍉/+⍉≡⌟×
+MatrixMultiply ← ≡⌟(/+×)
 MatrixInverse  ← ⌝(⊞(/+×) ⊙⍉) ⟜(˙⊞=⇡⧻)
 
 FindPseudoinverse ← (
@@ -74,6 +74,7 @@ FindPseudoinverse ← (
 )
 
 Main
-?
 ⊙(⁅ MatrixMultiply FindPseudoinverse)
 map
+
+∩⌟⊂ @1@2"X"
